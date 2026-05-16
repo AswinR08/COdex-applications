@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MPS Solar designs, installs, monitors, and supports residential and commercial solar systems across Gauteng.">
+<title>MPS Solar | Solar installations built for long-term support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+:root {
+  --sun: #D98216;
+  --sun-dark: #B8660F;
+  --amber-50: #FFF4E3;
+  --green: #23614B;
+  --green-2: #3F8D68;
+  --green-50: #EAF5EF;
+  --ink: #17202A;
+  --ink-2: #2D3748;
+  --body: #556273;
+  --muted: #7A8797;
+  --line: #DCE3EA;
+  --soft: #F5F8FA;
+  --white: #FFFFFF;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", Arial, sans-serif;
+  --radius: 8px;
+  --radius-lg: 10px;
+  --shadow: 0 20px 50px rgba(23,32,42,0.12);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--green);
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  margin-bottom: 0.85rem;
+  text-transform: uppercase;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.4vw, 5.2rem);
+  font-weight: 750;
+  line-height: 0.98;
+  max-width: 760px;
+}
+
+h1 span, h2 span { color: var(--green); }
+
+h2 {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1.05;
+}
+
+h3 {
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+p { color: var(--body); }
+
+.btn {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: 44px;
+  overflow: hidden;
+  padding: 0.72rem 1.1rem;
+  position: relative;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.btn svg { width: 16px; height: 16px; }
+.btn:hover { transform: translateY(-1px); }
+.btn::after {
+  background: linear-gradient(110deg, transparent 15%, rgba(255,255,255,0.34) 45%, transparent 72%);
+  content: "";
+  inset: -2px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-110%);
+  transition: transform 0.58s ease, opacity 0.24s ease;
+}
+.btn:hover::after {
+  opacity: 1;
+  transform: translateX(110%);
+}
+.btn svg { position: relative; z-index: 1; }
+.btn.clicked { animation: buttonPress 0.34s cubic-bezier(0.22,1,0.36,1); }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-primary:hover { background: #1B503D; }
+.btn-sun { background: var(--sun); color: #fff; }
+.btn-sun:hover { background: var(--sun-dark); }
+.btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+:focus-visible {
+  outline: 3px solid rgba(217,130,22,0.38);
+  outline-offset: 3px;
+}
+
+.topbar {
+  background: var(--ink);
+  color: rgba(255,255,255,0.78);
+  font-size: 0.82rem;
+  padding: 0.55rem 0;
+}
+
+.topbar .container {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.topbar a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  align-items: center;
+  display: flex;
+  height: 72px;
+  justify-content: space-between;
+}
+
+.logo {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 750;
+  gap: 0.7rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo-mark {
+  align-items: center;
+  background: var(--green);
+  border-radius: var(--radius);
+  color: #fff;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+  width: 36px;
+}
+
+.logo-mark::after {
+  background: linear-gradient(115deg, transparent 8%, rgba(255,255,255,0.42) 48%, transparent 72%);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transform: translateX(-105%);
+  transition: opacity 0.2s ease, transform 0.56s ease;
+}
+
+.logo:hover .logo-mark::after {
+  opacity: 1;
+  transform: translateX(105%);
+}
+
+.logo-mark svg {
+  fill: none;
+  height: 20px;
+  position: relative;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition: transform 0.28s ease;
+  width: 20px;
+  z-index: 1;
+}
+
+.logo:hover .logo-mark svg { transform: rotate(18deg) scale(1.03); }
+
+nav.is-scrolled .logo-mark {
+  background: var(--sun);
+  box-shadow: 0 0 0 6px rgba(217,130,22,0.12), 0 10px 24px rgba(217,130,22,0.22);
+}
+
+nav.is-scrolled .logo-mark svg {
+  animation: sunSpin 5.5s linear infinite;
+  transform-origin: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.65rem;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--body);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nav-links a:hover { color: var(--green); }
+.nav-actions { align-items: center; display: flex; gap: 0.75rem; }
+
+.hamburger {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: none;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+  background: var(--ink);
+  border-radius: 2px;
+  content: "";
+  display: block;
+  height: 2px;
+  position: absolute;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  width: 20px;
+}
+
+.hamburger span { position: relative; }
+.hamburger span::before { transform: translateY(-6px); }
+.hamburger span::after { transform: translateY(6px); }
+.hamburger.open span { background: transparent; }
+.hamburger.open span::before { transform: rotate(45deg); }
+.hamburger.open span::after { transform: rotate(-45deg); }
+
+.mobile-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(23,32,42,0.08);
+  display: none;
+  inset: var(--mobile-nav-top, 72px) 0 auto;
+  max-height: calc(100dvh - var(--mobile-nav-top, 72px));
+  overflow-y: auto;
+  padding: 0.5rem 24px 1rem;
+  position: fixed;
+  z-index: 45;
+}
+
+.mobile-nav.open { display: block; }
+.mobile-nav a {
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  display: block;
+  font-weight: 700;
+  padding: 0.95rem 0;
+  text-decoration: none;
+}
+.mobile-nav a:last-child { border-bottom: 0; }
+.mobile-nav .mob-cta { color: var(--green); }
+
+.hero {
+  background: #fff;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  min-height: min(780px, calc(100vh - 104px));
+  padding: 6rem 0 4rem;
+}
+
+.hero::before {
+  animation: heroDrift 18s ease-in-out infinite alternate;
+  background: url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80") center right / cover no-repeat;
+  content: "";
+  inset: -3%;
+  position: absolute;
+  z-index: -2;
+}
+
+.hero::after {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.94) 44%, rgba(255,255,255,0.25) 72%, rgba(255,255,255,0.08) 100%),
+    radial-gradient(circle at 76% 32%, rgba(217,130,22,0.2), transparent 28%);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 4rem;
+  grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.6fr);
+  min-height: 560px;
+}
+
+.hero-copy {
+  align-self: center;
+  max-width: 740px;
+}
+
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .hero-sub,
+.hero-actions,
+.hero-trust,
+.hero-panel {
+  animation: introRise 0.72s cubic-bezier(0.22,1,0.36,1) both;
+}
+.hero-copy .eyebrow { animation-delay: 0.05s; }
+.hero-copy h1 { animation-delay: 0.14s; }
+.hero-copy .hero-sub { animation-delay: 0.24s; }
+.hero-actions { animation-delay: 0.34s; }
+.hero-trust { animation-delay: 0.44s; }
+.hero-panel { animation-delay: 0.5s; }
+
+.hero-sub {
+  color: var(--ink-2);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.8;
+  margin-top: 1.4rem;
+  max-width: 610px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.hero-trust {
+  border-top: 1px solid rgba(23,32,42,0.16);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2.8rem;
+  max-width: 690px;
+  padding-top: 1.35rem;
+}
+
+.trust-item strong {
+  color: var(--ink);
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.trust-item span {
+  color: var(--body);
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 0.18rem;
+}
+
+.hero-panel {
+  align-self: end;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(255,255,255,0.68);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+  transition: box-shadow 0.24s ease, transform 0.24s ease;
+}
+
+.hero-panel:hover {
+  box-shadow: 0 26px 62px rgba(23,32,42,0.16);
+  transform: translateY(-3px);
+}
+
+.live-card {
+  background: var(--ink);
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 1.2rem;
+}
+
+.live-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.live-head span {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  animation: livePulse 2.3s ease-in-out infinite;
+  background: #52B788;
+  border-radius: 999px;
+  height: 8px;
+  box-shadow: 0 0 0 6px rgba(82,183,136,0.16);
+  width: 8px;
+}
+
+.metric-row {
+  align-items: end;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  position: relative;
+}
+
+.metric-row:last-child { padding-bottom: 0; }
+.metric-row::after {
+  background: linear-gradient(90deg, rgba(82,183,136,0.42), rgba(255,202,122,0.28));
+  bottom: -1px;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  width: var(--meter-width, 78%);
+}
+.metric-row::after {
+  animation: meterFill 1.15s cubic-bezier(0.22,1,0.36,1) both;
+}
+.metric-row:nth-child(2)::after { --meter-width: 86%; animation-delay: 0.1s; }
+.metric-row:nth-child(3)::after { --meter-width: 74%; animation-delay: 0.22s; }
+.metric-row:nth-child(4)::after { --meter-width: 28%; animation-delay: 0.34s; }
+.metric-row small {
+  color: rgba(255,255,255,0.52);
+  display: block;
+  font-size: 0.74rem;
+}
+.metric-row strong {
+  color: #fff;
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.metric-row b {
+  color: #FFCA7A;
+  font-size: 0.8rem;
+}
+
+.proof-strip {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  padding: 1.55rem 0;
+}
+
+.proof-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.proof-item {
+  border-left: 1px solid var(--line);
+  padding-left: 1.1rem;
+}
+.proof-item:first-child { border-left: 0; padding-left: 0; }
+.proof-num {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.proof-num span { color: var(--sun); }
+.proof-label {
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+}
+
+section { padding: 6rem 0; }
+.section-head {
+  align-items: end;
+  display: flex;
+  gap: 3rem;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+.section-head p {
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 470px;
+}
+
+.services-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.service-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-height: 255px;
+  overflow: hidden;
+  padding: 1.45rem;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.service-card::before {
+  background: linear-gradient(90deg, var(--green), var(--sun));
+  content: "";
+  height: 3px;
+  inset: -1px -1px auto;
+  opacity: 0;
+  position: absolute;
+  transform: scaleX(0.4);
+  transform-origin: left;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.service-card:hover {
+  border-color: rgba(35,97,75,0.38);
+  box-shadow: 0 16px 34px rgba(23,32,42,0.08);
+  transform: translateY(-2px);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.card-top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.card-num {
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.card-icon {
+  align-items: center;
+  background: var(--green-50);
+  border-radius: var(--radius);
+  color: var(--green);
+  display: flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.card-icon svg {
+  fill: none;
+  height: 21px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 21px;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  line-height: 1.72;
+  margin-top: 0.7rem;
+}
+
+.text-link {
+  color: var(--green);
+  display: inline-flex;
+  font-size: 0.86rem;
+  font-weight: 750;
+  margin-top: 1rem;
+  text-decoration: none;
+}
+
+.savings {
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+}
+
+.calc-layout {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(340px, 0.62fr);
+}
+
+.calc-card,
+.results-panel {
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+}
+
+.calc-card {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.calc-row + .calc-row { margin-top: 1.45rem; }
+.calc-lbl {
+  align-items: center;
+  color: var(--body);
+  display: flex;
+  font-size: 0.88rem;
+  font-weight: 700;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  gap: 1rem;
+}
+.calc-lbl .val {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  appearance: none;
+  background: linear-gradient(90deg, var(--green), var(--green)) 0 / var(--range-progress, 50%) 100% no-repeat, var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  height: 5px;
+  outline: none;
+  width: 100%;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  background: #fff;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(23,32,42,0.18);
+  height: 22px;
+  width: 22px;
+}
+input[type="range"]::-moz-range-thumb {
+  background: #fff;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(23,32,42,0.18);
+  height: 15px;
+  width: 15px;
+}
+
+.calc-note {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.results-panel {
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-row {
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 0;
+}
+.result-row:first-child { padding-top: 0; }
+.result-row:last-of-type { border-bottom: 0; }
+.result-label {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.result-big {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.5vw, 2.45rem);
+  font-weight: 750;
+  line-height: 1;
+  margin-top: 0.35rem;
+}
+.result-sub {
+  color: rgba(255,255,255,0.58);
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+}
+.result-badge {
+  align-self: start;
+  background: rgba(255,255,255,0.13);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 750;
+  padding: 0.35rem 0.75rem;
+  white-space: nowrap;
+}
+.result-badge.hi { background: var(--sun); }
+.results-panel .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.why-layout {
+  align-items: start;
+  display: grid;
+  gap: 4rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(340px, 0.65fr);
+}
+
+.feature-list {
+  border-top: 1px solid var(--line);
+  margin-top: 2.2rem;
+}
+.feature-item {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 42px 1fr;
+  padding: 1.25rem 0;
+}
+.feature-icon {
+  align-items: center;
+  background: var(--green-50);
+  border-radius: var(--radius);
+  color: var(--green);
+  display: flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+.feature-icon svg {
+  fill: none;
+  height: 21px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 21px;
+}
+.feature-item p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-top: 0.25rem;
+}
+
+.testimonial {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 42px rgba(23,32,42,0.08);
+  overflow: hidden;
+}
+.testimonial-img {
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(0deg, rgba(23,32,42,0.18), rgba(23,32,42,0.18)),
+    url("https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1100&q=80") center / cover no-repeat;
+}
+.testimonial-body { padding: 1.55rem; }
+.stars {
+  color: var(--sun);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+.quote {
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.72;
+}
+.quote-meta {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+}
+.quote-meta strong {
+  color: var(--ink);
+  display: block;
+  font-size: 0.92rem;
+}
+.quote-meta span {
+  color: var(--muted);
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 0.12rem;
+}
+.rating {
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.process {
+  background: var(--ink);
+  color: #fff;
+}
+.process .eyebrow { color: #85C7A1; }
+.process h2 { color: #fff; }
+.process .section-head p { color: rgba(255,255,255,0.62); }
+.process-grid {
+  border: 1px solid rgba(255,255,255,0.1);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.process-step {
+  border-right: 1px solid rgba(255,255,255,0.1);
+  min-height: 260px;
+  padding: 1.6rem;
+}
+.process-step:last-child { border-right: 0; }
+.step-num {
+  color: rgba(255,255,255,0.16);
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 750;
+  line-height: 1;
+  margin-bottom: 1.2rem;
+}
+.process-step h3 { color: #fff; }
+.process-step p {
+  color: rgba(255,255,255,0.58);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  margin-top: 0.65rem;
+}
+
+.cta-band {
+  background: var(--amber-50);
+  border-bottom: 1px solid #F1C37C;
+  border-top: 1px solid #F1C37C;
+  padding: 4.5rem 0;
+}
+.cta-grid {
+  align-items: center;
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.cta-grid p {
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-top: 1rem;
+  max-width: 650px;
+}
+.cta-actions {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 260px;
+  position: relative;
+}
+
+.contact-toast {
+  align-items: center;
+  background: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 42px rgba(23,32,42,0.18);
+  color: #fff;
+  display: flex;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 0.55rem;
+  left: 50%;
+  opacity: 0;
+  padding: 0.78rem 0.95rem;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  transform: translate(-50%, -8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.contact-toast::before {
+  background: var(--green-2);
+  border-radius: 999px;
+  box-shadow: 0 0 0 5px rgba(63,141,104,0.2);
+  content: "";
+  height: 8px;
+  width: 8px;
+}
+
+.contact-toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.sun-pop {
+  height: 132px;
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 132px;
+  z-index: 100;
+}
+
+.sun-pop__ring,
+.sun-pop__core,
+.sun-pop__rays,
+.sun-pop__spark {
+  left: 50%;
+  position: absolute;
+  top: 50%;
+}
+
+.sun-pop__ring {
+  animation: sunPopRing 0.82s ease-out forwards;
+  border: 2px solid rgba(217,130,22,0.38);
+  border-radius: 50%;
+  height: 92px;
+  transform: translate(-50%, -50%) scale(0.35);
+  width: 92px;
+}
+
+.sun-pop__core {
+  animation: sunPopCore 0.82s cubic-bezier(0.22,1,0.36,1) forwards;
+  background: radial-gradient(circle at 35% 30%, #FFF5B8 0%, #F6C15A 38%, var(--sun) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(217,130,22,0.13), 0 14px 34px rgba(184,102,15,0.28);
+  height: 46px;
+  transform: translate(-50%, -50%) scale(0.2);
+  width: 46px;
+}
+
+.sun-pop__rays {
+  animation: sunPopRays 0.82s cubic-bezier(0.22,1,0.36,1) forwards;
+  height: 86px;
+  transform: translate(-50%, -50%) scale(0.45) rotate(-12deg);
+  width: 86px;
+}
+
+.sun-pop__rays span {
+  background: var(--sun);
+  border-radius: 999px;
+  height: 14px;
+  left: 50%;
+  opacity: 0.82;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%) rotate(var(--angle)) translateY(-2px);
+  transform-origin: 50% 43px;
+  width: 3px;
+}
+
+.sun-pop__spark {
+  animation: sunSpark 0.72s ease-out forwards;
+  background: #F6C15A;
+  border-radius: 50%;
+  height: 7px;
+  transform: translate(-50%, -50%) translate(var(--spark-x), var(--spark-y)) scale(0);
+  width: 7px;
+}
+
+@keyframes sunPopCore {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  42% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.78) translateY(-34px); }
+}
+
+@keyframes sunPopRing {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+@keyframes sunPopRays {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45) rotate(-12deg); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.08) rotate(22deg) translateY(-28px); }
+}
+
+@keyframes sunSpark {
+  0% { opacity: 0; transform: translate(-50%, -50%) translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--spark-x), var(--spark-y)) scale(0); }
+}
+
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.56);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  padding-bottom: 3rem;
+}
+footer .logo { color: #fff; }
+footer .logo-mark { background: var(--sun); }
+.footer-brand p {
+  color: rgba(255,255,255,0.55);
+  max-width: 300px;
+  margin-top: 1rem;
+}
+.footer-col h4 {
+  color: rgba(255,255,255,0.38);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.9rem;
+  text-transform: uppercase;
+}
+.footer-col a,
+.footer-col span {
+  color: rgba(255,255,255,0.58);
+  display: block;
+  font-size: 0.88rem;
+  line-height: 2.05;
+  text-decoration: none;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  align-items: center;
+  color: rgba(255,255,255,0.36);
+  display: flex;
+  font-size: 0.8rem;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.62s cubic-bezier(0.22,1,0.36,1), transform 0.62s cubic-bezier(0.22,1,0.36,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes introRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroDrift {
+  from { transform: scale(1.01) translate3d(0, 0, 0); }
+  to { transform: scale(1.055) translate3d(-1.2%, -0.8%, 0); }
+}
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(82,183,136,0.14); transform: scale(1); }
+  50% { box-shadow: 0 0 0 11px rgba(82,183,136,0.06); transform: scale(0.92); }
+}
+
+@keyframes meterFill {
+  from { opacity: 0.35; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes buttonPress {
+  0%, 100% { transform: translateY(-1px) scale(1); }
+  45% { transform: translateY(0) scale(0.975); }
+}
+
+@keyframes sunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+  .nav-links, .nav-actions { display: none; }
+  .hamburger { display: inline-flex; }
+  .hero {
+    min-height: auto;
+    padding: 4.5rem 0 3.5rem;
+  }
+  .hero::before {
+    background: url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+  }
+  .hero::after {
+    background:
+      linear-gradient(0deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0.45) 100%),
+      radial-gradient(circle at 75% 18%, rgba(217,130,22,0.16), transparent 30%);
+  }
+  .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+  .hero-panel { max-width: 420px; }
+  .section-head { align-items: start; flex-direction: column; gap: 1rem; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .calc-layout, .why-layout { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-step:nth-child(2) { border-right: 0; }
+  .process-step:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .cta-grid { grid-template-columns: 1fr; }
+  .cta-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  .container { width: min(100% - 32px, 1180px); }
+  .topbar {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    padding: 0.48rem 0;
+  }
+  .topbar .container { align-items: start; flex-direction: column; gap: 0.18rem; }
+  .nav-inner { height: 64px; }
+  .logo { font-size: 1.16rem; gap: 0.55rem; }
+  .logo-mark { height: 34px; width: 34px; }
+  .hamburger { height: 40px; width: 40px; }
+  .mobile-nav {
+    inset: var(--mobile-nav-top, 64px) 0 auto;
+    max-height: calc(100dvh - var(--mobile-nav-top, 64px));
+    overflow-y: auto;
+    padding: 0.35rem 16px 1rem;
+  }
+  .mobile-nav a {
+    font-size: 0.96rem;
+    padding: 0.88rem 0;
+  }
+  .hero { padding: 3.1rem 0 2.35rem; }
+  .hero::before {
+    animation-duration: 24s;
+    background-position: 58% center;
+  }
+  .hero::after {
+    background:
+      linear-gradient(0deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.94) 58%, rgba(255,255,255,0.62) 100%),
+      radial-gradient(circle at 68% 14%, rgba(217,130,22,0.14), transparent 34%);
+  }
+  h1 { font-size: clamp(2.35rem, 11.2vw, 3.35rem); line-height: 1.02; }
+  h2 { font-size: clamp(1.85rem, 9vw, 2.55rem); }
+  .hero-sub { font-size: 0.98rem; line-height: 1.72; margin-top: 1.1rem; }
+  .hero-actions, .cta-actions { display: grid; grid-template-columns: 1fr; }
+  .hero-actions { gap: 0.75rem; margin-top: 1.55rem; }
+  .hero-actions .btn, .cta-actions .btn { min-height: 48px; width: 100%; }
+  .hero-trust {
+    background: rgba(255,255,255,0.68);
+    border: 1px solid rgba(220,227,234,0.86);
+    border-radius: var(--radius);
+    gap: 0;
+    grid-template-columns: 1fr;
+    margin-top: 1.7rem;
+    padding: 0.2rem 0.95rem;
+  }
+  .trust-item {
+    border-bottom: 1px solid rgba(220,227,234,0.9);
+    padding: 0.78rem 0;
+  }
+  .trust-item:last-child { border-bottom: 0; }
+  .hero-panel { display: none; }
+  .proof-strip { padding: 1.2rem 0; }
+  .proof-grid { gap: 0.85rem; grid-template-columns: repeat(2, 1fr); }
+  .proof-item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 0.9rem; }
+  .proof-item:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+  .proof-num { font-size: 1.55rem; }
+  .proof-label { font-size: 0.66rem; line-height: 1.25; }
+  section { padding: 3.65rem 0; }
+  .section-head { margin-bottom: 1.8rem; }
+  .section-head p { font-size: 0.94rem; line-height: 1.68; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { min-height: 0; padding: 1.15rem; }
+  .card-top { margin-bottom: 0.85rem; }
+  .card-icon { height: 38px; width: 38px; }
+  .service-card p { font-size: 0.88rem; line-height: 1.65; }
+  .calc-card, .results-panel { padding: 1.18rem; }
+  .calc-lbl { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
+  input[type="range"] { height: 7px; }
+  input[type="range"]::-webkit-slider-thumb { height: 24px; width: 24px; }
+  .result-row { align-items: start; flex-direction: column; }
+  .result-big { font-size: 2rem; }
+  .feature-item { grid-template-columns: 1fr; }
+  .feature-list { margin-top: 1.6rem; }
+  .feature-item { gap: 0.75rem; padding: 1.05rem 0; }
+  .testimonial-img { aspect-ratio: 4 / 3; }
+  .testimonial-body { padding: 1.25rem; }
+  .quote { font-size: 0.98rem; line-height: 1.68; }
+  .quote-meta { align-items: start; flex-direction: column; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-step,
+  .process-step:nth-child(2) {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-right: 0;
+    min-height: 0;
+  }
+  .process-step:last-child { border-bottom: 0; }
+  .process-step { padding: 1.35rem; }
+  .step-num { font-size: 2.25rem; margin-bottom: 0.85rem; }
+  .cta-band { padding: 3.35rem 0; }
+  .cta-grid { gap: 1.7rem; }
+  .cta-grid p { font-size: 0.95rem; line-height: 1.68; }
+  .cta-actions { min-width: 0; }
+  .contact-toast {
+    max-width: calc(100vw - 32px);
+    top: calc(100% + 0.65rem);
+    white-space: normal;
+    width: max-content;
+  }
+  .sun-pop {
+    height: 104px;
+    width: 104px;
+  }
+  .sun-pop__ring { height: 74px; width: 74px; }
+  .sun-pop__core { height: 38px; width: 38px; }
+  .sun-pop__rays { height: 70px; width: 70px; }
+  .sun-pop__rays span {
+    height: 11px;
+    transform-origin: 50% 35px;
+    width: 3px;
+  }
+  .footer-grid { grid-template-columns: 1fr; }
+  footer { padding: 3.2rem 0 1.55rem; }
+  .footer-bottom { align-items: start; flex-direction: column; gap: 0.4rem; }
+}
+
+@media (max-width: 420px) {
+  .container { width: min(100% - 26px, 1180px); }
+  .topbar { font-size: 0.7rem; }
+  .logo { font-size: 1.06rem; }
+  .logo-mark { height: 32px; width: 32px; }
+  .hero { padding: 2.65rem 0 2.1rem; }
+  h1 { font-size: clamp(2.08rem, 12vw, 2.7rem); }
+  h2 { font-size: clamp(1.7rem, 9.4vw, 2.18rem); }
+  .eyebrow { font-size: 0.66rem; letter-spacing: 0.1em; }
+  .btn { font-size: 0.88rem; padding-inline: 0.9rem; }
+  .proof-grid { gap: 0.7rem; }
+  .proof-num { font-size: 1.36rem; }
+  .proof-label { font-size: 0.61rem; }
+  .service-card,
+  .calc-card,
+  .results-panel,
+  .testimonial-body,
+  .process-step { padding: 1rem; }
+  .result-big { font-size: 1.75rem; }
+  .cta-band { padding: 3rem 0; }
+  .footer-grid { gap: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body id="top">
+<div class="topbar">
+  <div class="container">
+    <span>Free solar assessment for homes and businesses across Gauteng.</span>
+    <a href="#contact">Book a site visit</a>
+  </div>
+</div>
+
+<nav aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="MPS Solar home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+      </span>
+      MPS Solar
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#savings">Savings</a></li>
+      <li><a href="#why">Why MPS</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="tel:+27" class="btn btn-outline">Call Us</a>
+      <a href="#contact" class="btn btn-sun">Get Quote
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#services">Services</a>
+  <a href="#savings">Savings</a>
+  <a href="#why">Why MPS</a>
+  <a href="#process">Process</a>
+  <a href="#contact" class="mob-cta">Get a free quote</a>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Residential and commercial solar</span>
+        <h1>Solar systems that keep working <span>after installation day.</span></h1>
+        <p class="hero-sub">MPS Solar designs, installs, monitors, and supports solar, battery, and backup power systems for people who want straight answers, reliable equipment, and a team that stays reachable.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            Get a free site visit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#savings" class="btn btn-outline">Estimate savings</a>
+        </div>
+        <div class="hero-trust" aria-label="MPS Solar highlights">
+          <div class="trust-item"><strong>10-year warranty</strong><span>Installed systems and workmanship</span></div>
+          <div class="trust-item"><strong>500+ installs</strong><span>Homes and businesses powered</span></div>
+          <div class="trust-item"><strong>After-sales team</strong><span>Monitoring, cleaning, and support</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Live system snapshot">
+        <div class="live-card">
+          <div class="live-head">
+            <span>System live</span>
+            <div class="live-dot" aria-hidden="true"></div>
+          </div>
+          <div class="metric-row">
+            <div><small>Current solar output</small><strong>4.8 kW</strong></div>
+            <b>Producing</b>
+          </div>
+          <div class="metric-row">
+            <div><small>Battery reserve</small><strong>74%</strong></div>
+            <b>Protected</b>
+          </div>
+          <div class="metric-row">
+            <div><small>Grid draw</small><strong>0.0 kW</strong></div>
+            <b>Off-grid ready</b>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <div class="proof-strip" aria-label="Company proof points">
+    <div class="container proof-grid">
+      <div class="proof-item"><div class="proof-num">500<span>+</span></div><div class="proof-label">Installations</div></div>
+      <div class="proof-item"><div class="proof-num">4.9<span>/5</span></div><div class="proof-label">Client rating</div></div>
+      <div class="proof-item"><div class="proof-num">R2.1k<span>+</span></div><div class="proof-label">Avg monthly saving</div></div>
+      <div class="proof-item"><div class="proof-num">10<span>yr</span></div><div class="proof-label">Warranty</div></div>
+      <div class="proof-item"><div class="proof-num">1-2<span>d</span></div><div class="proof-label">Typical install</div></div>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What we install</span>
+          <h2>Complete solar solutions, <span>planned around your usage.</span></h2>
+        </div>
+        <p>Every proposal starts with your electricity bill, roof, usage profile, and backup needs. The result is a system that fits the property rather than a package pulled from a shelf.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card fade-up">
+          <div class="card-top">
+            <span class="card-num">01</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
+          </div>
+          <h3>Residential Solar</h3>
+          <p>Rooftop systems sized for your home, daily routines, and monthly bill, with clear payback projections before you commit.</p>
+          <a href="#contact" class="text-link">Plan my home system</a>
+        </article>
+
+        <article class="service-card fade-up">
+          <div class="card-top">
+            <span class="card-num">02</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-3"/><path d="M9 9h1M9 13h1M9 17h1M16 14h1M16 18h1"/></svg></span>
+          </div>
+          <h3>Commercial Solar</h3>
+          <p>High-yield systems for offices, retail, farms, and factories looking to reduce overheads and exposure to tariff increases.</p>
+          <a href="#contact" class="text-link">Request a business quote</a>
+        </article>
+
+        <article class="service-card fade-up">
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path d="M21 11v2"/><path d="M8 12h4"/><path d="m13 12-2 3h4l-2 3"/></svg></span>
+          </div>
+          <h3>Battery Backup</h3>
+          <p>Lithium storage and essential-load protection that keep critical appliances running through outages and peak tariff periods.</p>
+          <a href="#contact" class="text-link">Size my battery</a>
+        </article>
+
+        <article class="service-card fade-up">
+          <div class="card-top">
+            <span class="card-num">04</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M5 7h14"/><path d="M5 17h14"/><path d="M7 7l10 10"/><path d="m17 7-10 10"/></svg></span>
+          </div>
+          <h3>Hybrid Inverters</h3>
+          <p>Inverter systems configured to move cleanly between solar, battery, and grid power with proper load separation.</p>
+          <a href="#contact" class="text-link">Check compatibility</a>
+        </article>
+
+        <article class="service-card fade-up">
+          <div class="card-top">
+            <span class="card-num">05</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-5"/></svg></span>
+          </div>
+          <h3>Maintenance and Monitoring</h3>
+          <p>Remote monitoring, panel cleaning, and proactive service plans designed to protect output over the life of the system.</p>
+          <a href="#contact" class="text-link">Book maintenance</a>
+        </article>
+
+        <article class="service-card fade-up">
+          <div class="card-top">
+            <span class="card-num">06</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 14a5 5 0 1 1 10 0v6H7v-6Z"/><path d="M12 2v3"/><path d="m4.22 5.22 2.12 2.12"/><path d="M2 12h3"/><path d="m19.78 5.22-2.12 2.12"/><path d="M19 12h3"/></svg></span>
+          </div>
+          <h3>Geyser Solutions</h3>
+          <p>Solar geysers and heat pumps that reduce one of the largest contributors to residential electricity consumption.</p>
+          <a href="#contact" class="text-link">Compare options</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="savings" id="savings">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Savings estimator</span>
+          <h2>See what solar could do <span>for your monthly bill.</span></h2>
+        </div>
+        <p>Use the sliders for a quick estimate. A final proposal should always be based on a site inspection, usage history, and equipment selection.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-card fade-up">
+          <div class="calc-row">
+            <label class="calc-lbl" for="bill">Monthly electricity bill <span class="val" id="bill-display">R 3,000</span></label>
+            <input type="range" id="bill" min="500" max="15000" step="250" value="3000">
+          </div>
+          <div class="calc-row">
+            <label class="calc-lbl" for="roof">Available roof space <span class="val" id="roof-display">40 m2</span></label>
+            <input type="range" id="roof" min="10" max="200" step="5" value="40">
+          </div>
+          <div class="calc-row">
+            <label class="calc-lbl" for="sun">Average daily sun hours <span class="val" id="sun-display">5.5 hrs</span></label>
+            <input type="range" id="sun" min="3" max="8" step="0.5" value="5.5">
+          </div>
+          <p class="calc-note">This calculator is indicative only and does not include shade, roof orientation, tariff structure, batteries, or backup-load design.</p>
+        </div>
+
+        <div class="results-panel fade-up">
+          <div class="result-row">
+            <div>
+              <div class="result-label">Monthly saving</div>
+              <div class="result-big" id="monthly-save">R 0</div>
+              <div class="result-sub">Estimated reduction on your bill</div>
+            </div>
+            <div class="result-badge hi" id="pct-badge">0% off</div>
+          </div>
+          <div class="result-row">
+            <div>
+              <div class="result-label">Annual saving</div>
+              <div class="result-big" id="annual-save">R 0</div>
+              <div class="result-sub">Projected over 12 months</div>
+            </div>
+          </div>
+          <div class="result-row">
+            <div>
+              <div class="result-label">Estimated payback</div>
+              <div class="result-big" id="payback">0 yrs</div>
+              <div class="result-sub">Based on system size estimate</div>
+            </div>
+            <div class="result-badge" id="sys-cost">~R 0</div>
+          </div>
+          <a href="#contact" class="btn btn-sun">Get a precise quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="container why-layout">
+      <div>
+        <span class="eyebrow">Why MPS Solar</span>
+        <h2>Built for the long run, <span>not just the handover.</span></h2>
+        <p class="hero-sub">A good solar system is a mix of honest assessment, correct sizing, tidy installation, and dependable after-sales support. That is where MPS Solar puts its weight.</p>
+
+        <div class="feature-list">
+          <div class="feature-item fade-up">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><h3>Free professional site assessment</h3><p>An engineer checks your roof, usage, and backup requirements before recommending equipment.</p></div>
+          </div>
+          <div class="feature-item fade-up">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg></span>
+            <div><h3>Tier-1 equipment and clean installation</h3><p>Panels, inverters, and batteries are chosen for reliability, supportability, and long-term performance.</p></div>
+          </div>
+          <div class="feature-item fade-up">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <div><h3>Flexible finance options</h3><p>Solar savings can be weighed against repayments so the numbers are transparent from the beginning.</p></div>
+          </div>
+          <div class="feature-item fade-up">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6.5-6.5A19.8 19.8 0 0 1 1.62 3.72 2 2 0 0 1 3.6 1.54h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.1a16 16 0 0 0 6.99 6.99l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <div><h3>After-sales support that answers</h3><p>Monitoring, service plans, and human support help keep your system performing years after commissioning.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="testimonial fade-up">
+        <div class="testimonial-img" role="img" aria-label="Solar panels installed on a modern roof"></div>
+        <div class="testimonial-body">
+          <div class="stars" aria-label="Five star rating">*****</div>
+          <p class="quote">"Professional from start to finish, and the support after installation has been excellent. The team explained the system clearly and kept everything neat on site."</p>
+          <div class="quote-meta">
+            <div>
+              <strong>Residential client</strong>
+              <span>4 years with MPS Solar</span>
+            </div>
+            <div class="rating">4.9</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Process</span>
+          <h2>A clear route from assessment to switch-on.</h2>
+        </div>
+        <p>Solar can feel technical, but the project does not need to feel messy. Each step is scoped, explained, and documented before work begins.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step fade-up">
+          <div class="step-num">01</div>
+          <h3>Site visit</h3>
+          <p>We inspect roof space, shading, distribution board, loads, and your current electricity profile.</p>
+        </div>
+        <div class="process-step fade-up">
+          <div class="step-num">02</div>
+          <h3>System design</h3>
+          <p>You receive sizing, equipment recommendations, savings projections, and finance options in plain language.</p>
+        </div>
+        <div class="process-step fade-up">
+          <div class="step-num">03</div>
+          <h3>Installation</h3>
+          <p>Certified installers complete the work neatly, commission the system, and explain how to use it.</p>
+        </div>
+        <div class="process-step fade-up">
+          <div class="step-num">04</div>
+          <h3>Support</h3>
+          <p>Monitoring, maintenance, and responsive support keep your system productive for the long term.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band" id="contact">
+    <div class="container cta-grid">
+      <div>
+        <span class="eyebrow">Ready to start?</span>
+        <h2>Book a free solar assessment.</h2>
+        <p>Send your details and MPS Solar can review your property, estimate your savings, and recommend a system that fits your home or business.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="tel:+27" id="btn-call" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6.5-6.5A19.8 19.8 0 0 1 1.62 3.72 2 2 0 0 1 3.6 1.54h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.1a16 16 0 0 0 6.99 6.99l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          Call MPS Solar
+        </a>
+        <a href="mailto:info@mpssolar.com" id="btn-email" class="btn btn-outline">Email your enquiry</a>
+        <div class="contact-toast" id="contact-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo" aria-label="MPS Solar home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </span>
+          MPS Solar
+        </a>
+        <p>Solar, battery, backup power, maintenance, and monitoring for homes and businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Residential Solar</a>
+        <a href="#services">Commercial Solar</a>
+        <a href="#services">Battery Backup</a>
+        <a href="#services">Maintenance</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#why">Why MPS Solar</a>
+        <a href="#process">Process</a>
+        <a href="#savings">Savings Estimator</a>
+        <a href="#contact">Free Assessment</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <span>Pretoria, Gauteng</span>
+        <a href="mailto:info@mpssolar.com">info@mpssolar.com</a>
+        <a href="tel:+27">Call MPS Solar</a>
+        <a href="#contact">Request quote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2026 MPS Solar. All rights reserved.</p>
+      <p>Designed for clear quotes, clean installs, and long-term support.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const mobileNav = document.getElementById("mobile-nav");
+const nav = document.querySelector("nav");
+
+function closeMenu() {
+  mobileNav.classList.remove("open");
+  hamburger.classList.remove("open");
+  hamburger.setAttribute("aria-expanded", "false");
+}
+
+function updateMobileNavPosition() {
+  const navBottom = Math.max(0, Math.round(nav.getBoundingClientRect().bottom));
+  document.documentElement.style.setProperty("--mobile-nav-top", navBottom + "px");
+}
+
+hamburger.addEventListener("click", () => {
+  updateMobileNavPosition();
+  const isOpen = mobileNav.classList.toggle("open");
+  hamburger.classList.toggle("open", isOpen);
+  hamburger.setAttribute("aria-expanded", String(isOpen));
+});
+
+mobileNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("click", event => {
+  if (!nav.contains(event.target) && !mobileNav.contains(event.target)) closeMenu();
+});
+
+function updateLogoOnScroll() {
+  nav.classList.toggle("is-scrolled", window.scrollY > 28);
+}
+
+window.addEventListener("scroll", updateLogoOnScroll, { passive: true });
+window.addEventListener("scroll", updateMobileNavPosition, { passive: true });
+window.addEventListener("resize", updateMobileNavPosition);
+updateLogoOnScroll();
+updateMobileNavPosition();
+
+const billEl = document.getElementById("bill");
+const roofEl = document.getElementById("roof");
+const sunEl = document.getElementById("sun");
+
+function fmtR(value) {
+  return "R " + Math.round(value).toLocaleString("en-ZA");
+}
+
+function updateRangeProgress(input) {
+  const min = Number(input.min);
+  const max = Number(input.max);
+  const value = Number(input.value);
+  const progress = ((value - min) / (max - min)) * 100;
+  input.style.setProperty("--range-progress", progress + "%");
+}
+
+function calc() {
+  const bill = parseInt(billEl.value, 10);
+  const roof = parseInt(roofEl.value, 10);
+  const sun = parseFloat(sunEl.value);
+
+  document.getElementById("bill-display").textContent = fmtR(bill);
+  document.getElementById("roof-display").textContent = roof + " m2";
+  document.getElementById("sun-display").textContent = sun.toFixed(1) + " hrs";
+
+  const systemKw = Math.max(1.2, Math.floor(roof / 2) * 0.4);
+  const monthlyKwh = systemKw * sun * 0.8 * 30;
+  const rawSaving = monthlyKwh * 2.5;
+  const monthly = Math.round(Math.min(rawSaving, bill * 0.8));
+  const annual = monthly * 12;
+  const pct = Math.round((monthly / bill) * 100);
+  const systemCost = Math.round(systemKw * 14000);
+  const payback = annual > 0 ? (systemCost / annual).toFixed(1) : "0";
+
+  document.getElementById("monthly-save").textContent = fmtR(monthly);
+  document.getElementById("annual-save").textContent = fmtR(annual);
+  document.getElementById("payback").textContent = payback + " yrs";
+  document.getElementById("pct-badge").textContent = pct + "% off";
+  document.getElementById("sys-cost").textContent = "~" + fmtR(systemCost);
+
+  [billEl, roofEl, sunEl].forEach(updateRangeProgress);
+}
+
+[billEl, roofEl, sunEl].forEach(input => input.addEventListener("input", calc));
+calc();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.14 });
+
+document.querySelectorAll(".fade-up").forEach((el, index) => {
+  el.style.setProperty("--reveal-delay", Math.min(index * 70, 280) + "ms");
+  observer.observe(el);
+});
+
+document.querySelectorAll(".btn").forEach(button => {
+  button.addEventListener("click", () => {
+    button.classList.remove("clicked");
+    void button.offsetWidth;
+    button.classList.add("clicked");
+    window.setTimeout(() => button.classList.remove("clicked"), 360);
+  });
+});
+
+const contactToast = document.getElementById("contact-toast");
+let toastTimer;
+
+function showContactToast(message) {
+  contactToast.textContent = message;
+  contactToast.classList.add("visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    contactToast.classList.remove("visible");
+  }, 1900);
+}
+
+function spawnSunPop(button) {
+  const rect = button.getBoundingClientRect();
+  const pop = document.createElement("div");
+  const rayAngles = [0, 45, 90, 135, 180, 225, 270, 315];
+  const sparks = [
+    [-36, -22],
+    [34, -28],
+    [-42, 18],
+    [38, 22],
+    [-10, -44],
+    [12, 40]
+  ];
+
+  pop.className = "sun-pop";
+  pop.style.left = rect.left + rect.width / 2 + "px";
+  pop.style.top = rect.top + rect.height / 2 + "px";
+  pop.innerHTML = `
+    <div class="sun-pop__ring"></div>
+    <div class="sun-pop__rays">${rayAngles.map(angle => `<span style="--angle:${angle}deg"></span>`).join("")}</div>
+    <div class="sun-pop__core"></div>
+    ${sparks.map(([x, y]) => `<span class="sun-pop__spark" style="--spark-x:${x}px;--spark-y:${y}px"></span>`).join("")}
+  `;
+
+  document.body.appendChild(pop);
+  window.setTimeout(() => pop.remove(), 900);
+}
+
+document.getElementById("btn-call").addEventListener("click", event => {
+  spawnSunPop(event.currentTarget);
+  showContactToast("Opening your call app");
+});
+
+document.getElementById("btn-email").addEventListener("click", event => {
+  spawnSunPop(event.currentTarget);
+  showContactToast("Opening your email app");
+});
+</script>
+</body>
+</html>
